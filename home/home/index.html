@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noorizki Kitchen — Artisan bakery di Rungkut, Surabaya. Menyajikan bolen, brownies, cookies, sourdough, donat kentang, aneka roti, dan hampers pilihan.">
+  <title>Noorizki Kitchen — Artisan Bakery · Rungkut, Surabaya</title>
+
+  <!-- Google Fonts: Cormorant Garamond & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+
+ <!-- Ganti css/style.css menjadi: -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Accessible Skip Link -->
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <!-- =========================================================
+       A. ANNOUNCEMENT BAR
+       ========================================================= -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Pengumuman brand">
+    <p class="announcement-bar__text">
+      Freshly Baked, Carefully Crafted &mdash; Made With Love in Surabaya.
+    </p>
+    <button
+      type="button"
+      class="announcement-bar__close"
+      id="closeAnnouncement"
+      aria-label="Tutup pengumuman"
+    >
+      <i data-lucide="x" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       B. NAVIGATION BAR (Sticky, Transparent -> Creamy Glaze)
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <!-- Brand Wordmark / Logo Slot -->
+      <a href="#home" class="brand-logo" aria-label="Noorizki Kitchen — Beranda">
+        <img
+          src=""
+          alt="Logo Noorizki Kitchen"
+          class="brand-logo__img is-hidden"
+          id="brandLogoImg"
+          data-media="logo"
+        >
+        <span class="brand-logo__wordmark" id="brandWordmark">
+          <span class="brand-logo__name">NOORIZKI</span>
+          <span class="brand-logo__sub">KITCHEN</span>
+        </span>
+      </a>
+
+      <!-- Primary Desktop Navigation -->
+      <nav class="primary-nav" aria-label="Navigasi utama">
+        <ul class="primary-nav__list">
+          <li><a href="#home" class="primary-nav__link is-active" data-nav="home">Home</a></li>
+          <li><a href="#our-story" class="primary-nav__link" data-nav="our-story">Our Story</a></li>
+          <li><a href="#our-menu" class="primary-nav__link" data-nav="our-menu">Our Menu</a></li>
+          <li><a href="#hampers" class="primary-nav__link" data-nav="hampers">Hampers</a></li>
+          <li><a href="#contact" class="primary-nav__link" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="openSearchBtn"
+          aria-label="Cari produk"
+          aria-expanded="false"
+          aria-controls="searchOverlay"
+        >
+          <i data-lucide="search" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn cart-trigger"
+          id="openCartBtn"
+          aria-label="Buka keranjang belanja"
+          aria-expanded="false"
+          aria-controls="cartDrawer"
+        >
+          <i data-lucide="shopping-bag" aria-hidden="true"></i>
+          <span class="cart-badge" id="cartCountBadge" aria-live="polite">0</span>
+        </button>
+
+        <a href="#our-menu" class="btn btn--nav-cta header-actions__order">Order Now</a>
+
+        <button
+          type="button"
+          class="icon-btn hamburger-btn"
+          id="openMobileMenuBtn"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+  <aside
+    class="mobile-drawer"
+    id="mobileNavDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu navigasi mobile"
+    aria-hidden="true"
+  >
+    <div class="mobile-drawer__head">
+      <span class="brand-logo__wordmark brand-logo__wordmark--dark">
+        <span class="brand-logo__name">NOORIZKI</span>
+        <span class="brand-logo__sub">KITCHEN</span>
+      </span>
+      <button type="button" class="icon-btn icon-btn--dark" id="closeMobileMenuBtn" aria-label="Tutup menu">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav" aria-label="Navigasi mobile">
+      <a href="#home" class="mobile-drawer__link">Home</a>
+      <a href="#our-story" class="mobile-drawer__link">Our Story</a>
+      <a href="#categories" class="mobile-drawer__link">Categories</a>
+      <a href="#our-menu" class="mobile-drawer__link">Our Menu</a>
+      <a href="#hampers" class="mobile-drawer__link">Hampers</a>
+      <a href="#gallery" class="mobile-drawer__link">Gallery</a>
+      <a href="#contact" class="mobile-drawer__link">Contact</a>
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <a href="#our-menu" class="btn btn--primary btn--full mobile-drawer__cta">Order Now</a>
+      <p class="mobile-drawer__meta">Rungkut, Surabaya &middot; @noorizki.kitchen</p>
+    </div>
+  </aside>
+
+  <!-- Search Overlay -->
+  <div
+    class="overlay-modal"
+    id="searchOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pencarian produk"
+    aria-hidden="true"
+  >
+    <div class="overlay-modal__backdrop" data-close-overlay="search"></div>
+    <div class="search-panel">
+      <div class="search-panel__bar">
+        <i data-lucide="search" class="search-panel__icon" aria-hidden="true"></i>
+        <label for="searchOverlayInput" class="sr-only">Cari produk bakery</label>
+        <input
+          type="search"
+          id="searchOverlayInput"
+          class="search-panel__input"
+          placeholder="Cari bolen, brownies, cookies, sourdough, hampers..."
+          autocomplete="off"
+        >
+        <button type="button" class="icon-btn icon-btn--dark" data-close-overlay="search" aria-label="Tutup pencarian">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="search-panel__meta" id="searchMeta">Ketik nama produk atau kategori untuk mencari.</div>
+      <div class="search-panel__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="main-content">
+
+    <!-- C. HERO SECTION — VISUAL IMPACT -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero__media" aria-hidden="true">
+        <img
+          src=""
+          alt=""
+          class="hero__img"
+          data-media="hero"
+          data-fallback-theme="dark"
+          data-fallback-title="Noorizki Kitchen"
+          loading="eager"
+          decoding="async"
+        >
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <p class="eyebrow eyebrow--light hero-enter hero-delay-1">ARTISAN BAKERY &middot; SURABAYA</p>
+
+          <h1 id="hero-heading" class="hero__title hero-enter hero-delay-2">
+            Crafted With Love,<br>
+            <span class="hero__title-italic">Baked To Delight.</span>
+          </h1>
+
+          <p class="hero__desc hero-enter hero-delay-3">
+            Discover the warmth of freshly baked goodness. From our signature bolen to delightful cookies, every creation is made to bring happiness to your table.
+          </p>
+
+          <div class="hero__actions hero-enter hero-delay-4">
+            <a href="#our-menu" class="btn btn--primary btn--hero-primary">
+              Explore Our Menu
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="#our-story" class="btn btn--outline-light">
+              Discover Our Story
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative Hero Floating Elements -->
+        <div class="hero__ornaments hero-enter hero-delay-4" aria-hidden="true">
+          <div class="hero-pill">
+            <span class="hero-pill__dot"></span>
+            <span>Freshly Baked Daily</span>
+          </div>
+
+          <div class="seal-badge">
+            <svg class="seal-badge__svg" viewBox="0 0 120 120" width="112" height="112" focusable="false">
+              <defs>
+                <path
+                  id="sealCirclePath"
+                  d="M 60,60 m -43,0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0"
+                />
+              </defs>
+              <text class="seal-badge__text">
+                <textPath href="#sealCirclePath" startOffset="0%">
+                  MADE WITH LOVE &middot; SURABAYA &middot; NOORIZKI KITCHEN &middot;
+                </textPath>
+              </text>
+            </svg>
+            <span class="seal-badge__center">
+              <i data-lucide="heart" aria-hidden="true"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#our-story" class="scroll-indicator" aria-label="Gulir ke bagian Our Story">
+        <span class="scroll-indicator__label">Scroll</span>
+        <span class="scroll-indicator__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- D. BRAND INTRODUCTION (Asymmetric Editorial Layout) -->
+    <section class="story section-pad" id="our-story" aria-labelledby="story-heading">
+      <div class="container story__grid">
+        <div class="story__visual reveal">
+          <div class="story__frame">
+            <img
+              src=""
+              alt="Suasana hangat dan kreasi roti artisan dari Noorizki Kitchen"
+              class="story__img image-zoom"
+              data-media="story"
+              data-fallback-title="Our Artisan Kitchen"
+              loading="lazy"
+            >
+          </div>
+          <div class="story__caption-card reveal reveal-delay-2">
+            <p class="story__caption-label">Location</p>
+            <p class="story__caption-title">Rungkut, Surabaya</p>
+          </div>
+        </div>
+
+        <div class="story__content reveal reveal-delay-1">
+          <p class="eyebrow">OUR STORY</p>
+          <h2 id="story-heading" class="section-title">
+            A Little Taste<br>
+            <span class="italic-accent">of Happiness.</span>
+          </h2>
+          <p class="story__lead">
+            At Noorizki Kitchen, we believe every bite tells a story. Through carefully selected ingredients and thoughtful craftsmanship, we create delightful baked goods for every special moment.
+          </p>
+          <p class="story__body">
+            Hadir dari Rungkut, Surabaya, setiap kreasi dipersiapkan dengan penuh perhatian terhadap rasa, tekstur, dan tampilan—mulai dari camilan hangat harian hingga hantaran istimewa bagi orang terdekat.
+          </p>
+
+          <div class="story__actions">
+            <button type="button" class="btn btn--primary" id="openStoryModalBtn">
+              Get to Know Us
+              <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+            </button>
+            <a href="https://www.instagram.com/noorizki.kitchen/" target="_blank" rel="noopener noreferrer" class="text-link">
+              @noorizki.kitchen
+              <i data-lucide="instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. PRODUCT CATEGORY (Editorial 12-Col Grid, 0 Orphan Slots) -->
+    <section class="categories section-pad section-soft" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <p class="eyebrow">CATEGORIES</p>
+          <h2 id="categories-heading" class="section-title">Explore Our Creations.</h2>
+          <p class="section-subtitle">Something delightful for every craving.</p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Category Cards rendered cleanly by js/script.js from CATEGORIES array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- F. BEST SELLER & CATALOG SECTION -->
+    <section class="menu section-pad" id="our-menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="menu-header reveal">
+          <div class="menu-header__copy">
+            <p class="eyebrow">OUR MENU</p>
+            <h2 id="menu-heading" class="section-title">Our Customer Favorites.</h2>
+            <p class="section-subtitle">Made with care, loved by many.</p>
+          </div>
+
+          <div class="menu-search-inline">
+            <label for="catalogSearchInput" class="sr-only">Filter menu berdasarkan nama</label>
+            <i data-lucide="search" class="menu-search-inline__icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="catalogSearchInput"
+              class="menu-search-inline__input"
+              placeholder="Cari menu favorit..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-bar reveal" id="categoryFilterBar" role="tablist" aria-label="Filter kategori produk">
+          <!-- Populated dynamically by js/script.js -->
+        </div>
+
+        <!-- Result Meta -->
+        <div class="menu-status">
+          <p class="menu-status__count" id="menuResultCount" aria-live="polite"></p>
+          <button type="button" class="text-link text-link--sm is-hidden" id="resetFiltersBtn">
+            Reset filter
+          </button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated dynamically by js/script.js from PRODUCTS array -->
+        </div>
+
+        <!-- Transparent Placeholder / Demo Notice -->
+        <p class="catalog-disclaimer">
+          <strong>Catatan Demo Frontend:</strong> Harga produk ditampilkan sebagai placeholder dan belum terhubung ke sistem pembayaran. Gunakan tombol keranjang untuk simulasi pesanan atau konfirmasi langsung melalui WhatsApp resmi Noorizki Kitchen.
+        </p>
+      </div>
+    </section>
+
+    <!-- G. SIGNATURE COLLECTION — HAMPERS (Split Screen) -->
+    <section class="hampers" id="hampers" aria-labelledby="hampers-heading">
+      <div class="hampers__grid">
+        <div class="hampers__media reveal">
+          <img
+            src=""
+            alt="Koleksi gift box dan hampers bakery premium dari Noorizki Kitchen"
+            class="hampers__img image-zoom"
+            data-media="hampersFeature"
+            data-fallback-title="Hampers Collection"
+            loading="lazy"
+          >
+          <div class="hampers__frame-accent" aria-hidden="true"></div>
+        </div>
+
+        <div class="hampers__content reveal reveal-delay-1">
+          <div class="hampers__inner">
+            <p class="eyebrow">SIGNATURE COLLECTION</p>
+            <h2 id="hampers-heading" class="section-title">
+              Thoughtful Gifts,<br>
+              <span class="italic-accent">Beautifully Baked.</span>
+            </h2>
+            <p class="hampers__desc">
+              Celebrate every special moment with our thoughtfully curated bakery hampers.
+            </p>
+
+            <ul class="hampers__notes">
+              <li>
+                <i data-lucide="gift" aria-hidden="true"></i>
+                <span>Pilihan kemasan gift box bernuansa cokelat hangat, beige, dan cream.</span>
+              </li>
+              <li>
+                <i data-lucide="message-square-heart" aria-hidden="true"></i>
+                <span>Tersedia ruang diskusi isi paket &amp; kartu ucapan sesuai kebutuhan momen.</span>
+              </li>
+              <li>
+                <i data-lucide="calendar-heart" aria-hidden="true"></i>
+                <span>Cocok untuk perayaan keluarga, hari raya, bingkisan kolega, dan tanda terima kasih.</span>
+              </li>
+            </ul>
+
+            <div class="hampers__actions">
+              <button type="button" class="btn btn--primary" id="exploreHampersBtn">
+                Explore Hampers
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn--outline-dark" id="hampersWaBtn">
+                Tanya Hampers via WA
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. WHY CHOOSE US (4 Minimalist Columns) -->
+    <section class="values section-pad section-soft" id="why-choose-us" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <p class="eyebrow">WHY NOORIZKI KITCHEN</p>
+          <h2 id="values-heading" class="section-title">Made With Care, Served With Love.</h2>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card reveal">
+            <span class="value-card__icon" aria-hidden="true">
+              <i data-lucide="wheat"></i>
+            </span>
+            <h3 class="value-card__title">Quality Ingredients</h3>
+            <p class="value-card__desc">Carefully selected ingredients for delightful flavors.</p>
+          </article>
+
+          <article class="value-card reveal reveal-delay-1">
+            <span class="value-card__icon" aria-hidden="true">
+              <i data-lucide="flame"></i>
+            </span>
+            <h3 class="value-card__title">Freshly Baked</h3>
+            <p class="value-card__desc">Enjoy the goodness of thoughtfully prepared baked creations.</p>
+          </article>
+
+          <article class="value-card reveal reveal-delay-2">
+            <span class="value-card__icon" aria-hidden="true">
+              <i data-lucide="sparkles"></i>
+            </span>
+            <h3 class="value-card__title">Beautifully Presented</h3>
+            <p class="value-card__desc">Every product is prepared with attention to detail.</p>
+          </article>
+
+          <article class="value-card reveal reveal-delay-3">
+            <span class="value-card__icon" aria-hidden="true">
+              <i data-lucide="heart-handshake"></i>
+            </span>
+            <h3 class="value-card__title">Perfect for Every Occasion</h3>
+            <p class="value-card__desc">From everyday treats to thoughtful gifts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. INSTAGRAM GALLERY (Asymmetric Grid) -->
+    <section class="gallery section-pad" id="gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="gallery-header reveal">
+          <div>
+            <p class="eyebrow">@NOORIZKI.KITCHEN</p>
+            <h2 id="gallery-heading" class="section-title">A Little More From Our Kitchen.</h2>
+            <p class="section-subtitle">Produk hangat, proses pembuatan, hingga momen pengemasan hampers pilihan.</p>
+          </div>
+
+          <a
+            href="https://www.instagram.com/noorizki.kitchen/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-dark"
+          >
+            <i data-lucide="instagram" aria-hidden="true"></i>
+            Follow Our Journey @noorizki.kitchen
+          </a>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Populated dynamically by js/script.js from GALLERY_ITEMS array -->
+        </div>
+      </div>
+    </section>
+
+    <!-- J. CALL TO ACTION BAND -->
+    <section class="cta-band" aria-labelledby="cta-heading">
+      <div class="container cta-band__inner reveal">
+        <p class="eyebrow eyebrow--light">ORDER TODAY</p>
+        <h2 id="cta-heading" class="cta-band__title">
+          Make Every Moment<br>
+          <span class="italic-accent">A Little Sweeter.</span>
+        </h2>
+        <p class="cta-band__desc">
+          Find your favorite treats and let us make your day more delightful.
+        </p>
+        <div class="cta-band__actions">
+          <a href="#our-menu" class="btn btn--light">
+            Order Your Favorites
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       K. FOOTER
+       ========================================================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container site-footer__grid">
+      <!-- Brand Summary -->
+      <div class="footer-col footer-col--brand">
+        <a href="#home" class="brand-logo brand-logo--footer" aria-label="Noorizki Kitchen">
+          <span class="brand-logo__wordmark">
+            <span class="brand-logo__name">NOORIZKI</span>
+            <span class="brand-logo__sub">KITCHEN</span>
+          </span>
+        </a>
+        <p class="footer-brand__desc">
+          Artisan bakery dari Rungkut, Surabaya. Menghadirkan bolen, brownies, cookies, sourdough, donat kentang, aneka roti, dan hampers hangat untuk melengkapi momen spesial Anda.
+        </p>
+        <a
+          href="https://www.instagram.com/noorizki.kitchen/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social"
+          aria-label="Instagram Noorizki Kitchen"
+        >
+          <i data-lucide="instagram" aria-hidden="true"></i>
+          <span>@noorizki.kitchen</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#our-story">Our Story</a></li>
+          <li><a href="#our-menu">Our Menu</a></li>
+          <li><a href="#hampers">Hampers</a></li>
+          <li><a href="#gallery">Kitchen Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Product Categories -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Our Creations</h3>
+        <ul class="footer-links" id="footerCategoryLinks">
+          <!-- Populated dynamically by js/script.js -->
+        </ul>
+      </div>
+
+      <!-- Location & Contact Placeholder -->
+      <div class="footer-col">
+        <h3 class="footer-heading">Visit &amp; Contact</h3>
+        <ul class="footer-contact">
+          <li>
+            <i data-lucide="map-pin" aria-hidden="true"></i>
+            <span>Rungkut, Surabaya, Jawa Timur<br><span class="footer-note">[Isi alamat lengkap toko/pickup]</span></span>
+          </li>
+          <li>
+            <i data-lucide="phone" aria-hidden="true"></i>
+            <span id="footerPhoneText">+62 8XX-XXXX-XXXX (Placeholder)</span>
+          </li>
+          <li>
+            <i data-lucide="mail" aria-hidden="true"></i>
+            <span>hello@noorizkikitchen.com <span class="footer-note">(Placeholder)</span></span>
+          </li>
+          <li>
+            <i data-lucide="clock" aria-hidden="true"></i>
+            <span>[Isi jadwal &amp; jam operasional]</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container site-footer__bottom">
+      <p>&copy; 2026 Noorizki Kitchen. All Rights Reserved.</p>
+      <p class="footer-demo-tag">Frontend Demo &middot; Keranjang tersimpan lokal di browser tanpa transaksi online.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SHOPPING BAG DRAWER (localStorage Demo)
+       ========================================================= -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside
+    class="cart-drawer"
+    id="cartDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Keranjang belanja Noorizki Kitchen"
+    aria-hidden="true"
+  >
+    <div class="cart-drawer__head">
+      <div>
+        <h2 class="cart-drawer__title">Your Bag</h2>
+        <p class="cart-drawer__subtitle" id="cartSubtitle">0 item dipilih</p>
+      </div>
+      <button type="button" class="icon-btn icon-btn--dark" id="closeCartBtn" aria-label="Tutup keranjang">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="cart-drawer__notice">
+      <i data-lucide="info" aria-hidden="true"></i>
+      <p>Keranjang ini adalah <strong>demo frontend</strong> (tersimpan di <code>localStorage</code>). Tidak ada pembayaran otomatis—lanjutkan via WhatsApp untuk konfirmasi harga &amp; ketersediaan.</p>
+    </div>
+
+    <div class="cart-drawer__items" id="cartItemsContainer"></div>
+
+    <div class="cart-drawer__footer" id="cartFooter">
+      <div class="cart-summary-row">
+        <span>Estimasi Subtotal</span>
+        <strong id="cartSubtotalText">Konfirmasi via WhatsApp</strong>
+      </div>
+      <button type="button" class="btn btn--primary btn--full" id="cartCheckoutWaBtn">
+        <i data-lucide="message-circle" aria-hidden="true"></i>
+        Pesan via WhatsApp
+      </button>
+      <button type="button" class="btn btn--ghost-dark btn--full" id="clearCartBtn">
+        Kosongkan Keranjang
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       PRODUCT DETAIL MODAL
+       ========================================================= -->
+  <div
+    class="overlay-modal"
+    id="productModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="productModalTitle"
+    aria-hidden="true"
+  >
+    <div class="overlay-modal__backdrop" data-close-overlay="product"></div>
+    <div class="modal-card modal-card--product">
+      <button type="button" class="icon-btn modal-card__close" data-close-overlay="product" aria-label="Tutup detail produk">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <div class="product-modal__body" id="productModalBody">
+        <!-- Populated dynamically by js/script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BRAND STORY MODAL
+       ========================================================= -->
+  <div
+    class="overlay-modal"
+    id="storyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="storyModalTitle"
+    aria-hidden="true"
+  >
+    <div class="overlay-modal__backdrop" data-close-overlay="story"></div>
+    <div class="modal-card modal-card--story">
+      <button type="button" class="icon-btn icon-btn--dark modal-card__close" data-close-overlay="story" aria-label="Tutup cerita brand">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <p class="eyebrow">OUR STORY &middot; SURABAYA</p>
+      <h2 id="storyModalTitle" class="section-title">Warmth From Rungkut to Your Table.</h2>
+      <p class="story-modal__text">
+        Noorizki Kitchen hadir sebagai ruang bakery rumahan bergaya artisan modern di Rungkut, Surabaya. Kami meracik setiap sajian—mulai dari bolen berlapis, brownies, artisan cookies, sourdough, donat kentang, aneka roti, hingga hampers gift box—dengan ketelitian pada rasa dan estetika penyajian.
+      </p>
+      <p class="story-modal__text">
+        Untuk informasi varian rasa musiman, jadwal ketersediaan harian, dan pemesanan hampers dalam jumlah khusus, Anda dapat menghubungi tim kami langsung melalui WhatsApp atau mengikuti pembaruan terbaru di Instagram kami.
+      </p>
+      <div class="story-modal__actions">
+        <a href="https://www.instagram.com/noorizki.kitchen/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+          <i data-lucide="instagram" aria-hidden="true"></i>
+          Kunjungi Instagram
+        </a>
+        <a href="#our-menu" class="btn btn--outline-dark" data-close-overlay="story">
+          Lihat Menu
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GALLERY LIGHTBOX MODAL
+       ========================================================= -->
+  <div
+    class="overlay-modal"
+    id="galleryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau galeri"
+    aria-hidden="true"
+  >
+    <div class="overlay-modal__backdrop" data-close-overlay="gallery"></div>
+    <div class="lightbox-card">
+      <button type="button" class="icon-btn lightbox-card__close" data-close-overlay="gallery" aria-label="Tutup pratinjau">
+        <i data-lucide="x" aria-hidden="true"></i>
+      </button>
+      <img src="" alt="" class="lightbox-card__img" id="lightboxImg">
+      <div class="lightbox-card__meta">
+        <p class="lightbox-card__caption" id="lightboxCaption"></p>
+        <a href="https://www.instagram.com/noorizki.kitchen/" target="_blank" rel="noopener noreferrer" class="text-link text-link--light">
+          Lihat di @noorizki.kitchen
+          <i data-lucide="external-link" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <!-- Main Application Script -->
+ <script src="script.js" defer></script>
+</body>
+</html>
